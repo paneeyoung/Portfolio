@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script>
+  // Carousel arrows; after the last slide it starts again.
+  document.addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('[data-car]'); if(!b) return;
+    var c=document.getElementById('saw-car'), n=c.children.length, i=Math.round(c.scrollLeft/c.clientWidth);
+    c.scrollTo({left:((i+Number(b.getAttribute('data-car'))+n)%n)*c.clientWidth, behavior:'smooth'}); });
   // The page is drawn by support.js, so jump to the chosen project once it exists.
   (function(){ var id=location.hash.slice(1); if(!id) return; var n=0, t=setInterval(function(){
     var el=document.getElementById(id);
@@ -30,7 +34,13 @@
   .ws-options{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px 24px; }
   .ws-options .ws-img{ box-shadow:0 0 0 1px #E0D8C8; }
   .ws-phone{ display:block; width:62%; margin:18px auto 20px; border-radius:18px; border:4px solid #22303C; }
-  @media (max-width:600px){ .ws-options{ grid-template-columns:1fr; gap:56px; } .ws-phones{ grid-template-columns:1fr 1fr; padding:18px; gap:12px; } .ws-phones img:first-child{ display:none; } }
+  .ws-social{ display:grid; grid-template-columns:4fr 5fr; gap:24px; align-items:start; }
+  .ws-car{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:4px; scrollbar-width:none; }
+  .ws-car::-webkit-scrollbar{ display:none; }
+  .ws-car img{ flex:0 0 100%; width:100%; aspect-ratio:1/1; object-fit:cover; scroll-snap-align:start; display:block; }
+  .ws-car:focus-visible,.ws-arrow:focus-visible{ outline:3px solid #F0BABA; outline-offset:2px; }
+  .ws-arrow{ width:44px; height:44px; border-radius:50%; border:0; background:#345B7D; color:#F5F0E6; font-size:18px; cursor:pointer; }
+  @media (max-width:600px){ .ws-social{ grid-template-columns:1fr; } .ws-options{ grid-template-columns:1fr; gap:56px; } .ws-phones{ grid-template-columns:1fr 1fr; padding:18px; gap:12px; } .ws-phones img:first-child{ display:none; } }
 </style>
 </helmet>
 
@@ -106,6 +116,23 @@
     <p style="font-size:16px; line-height:1.65; max-width:64ch; margin:0 0 24px;">A concept for a massage studio, in deep emerald and gold. The page follows the questions a new client has: what the treatments are, how long they take, what they cost and how to book.</p>
     <div style="display:flex; gap:32px; flex-wrap:wrap; margin-bottom:28px;"><div><p style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#5F7787; margin:0 0 4px;">Role</p><p style="margin:0; font-size:14px;">UX/UI design and build</p></div><div><p style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#5F7787; margin:0 0 4px;">Type</p><p style="margin:0; font-size:14px;">Concept, with sample content</p></div></div>
     <img class="ws-img" src="assets/website-sawasdeeka.jpg" alt="Sawasdeeka massage studio homepage" style="">
+    <video src="assets/landing-video-demo.mp4" poster="assets/website-sawasdeeka-video-poster.jpg" controls="true" playsinline="true" preload="none" aria-label="Scrolling through the massage website on a laptop" style="width:100%; display:block; margin-top:20px; border-radius:4px; background:#06211C;"></video>
+    <p style="font-size:13.5px; line-height:1.5; color:#5F7787; margin:10px 0 0;">A walk through the website. The first version had the working name Maison Verde.</p>
+    <h3 style="font-family:'Bodoni Moda',serif; font-weight:500; font-size:26px; color:#345B7D; margin:48px 0 12px;">Social media</h3>
+    <p style="font-size:16px; line-height:1.65; max-width:64ch; margin:0 0 24px;">I used the same style for a short video ad and an Instagram carousel, so the brand looks the same on every channel.</p>
+    <div class="ws-social">
+      <div>
+        <video src="assets/website-sawasdeeka-ad-en.mp4" poster="assets/website-sawasdeeka-ad-poster.jpg" controls="true" playsinline="true" preload="none" aria-label="Video ad with the massage website on a phone" style="width:100%; aspect-ratio:4/5; display:block; border-radius:4px; background:#002622;"></video>
+        <p style="font-size:13.5px; line-height:1.5; color:#5F7787; margin:10px 0 0;">Video ad for my studio, Modee Creative</p>
+      </div>
+      <div>
+        <div class="ws-car" id="saw-car" tabindex="0" role="group" aria-label="Sawasdeeka Instagram carousel, 6 slides"><img src="assets/website-sawasdeeka-slide-1.jpg" alt="Sawasdeeka carousel slide 1: Brand cover"><img src="assets/website-sawasdeeka-slide-2.jpg" alt="Sawasdeeka carousel slide 2: Shop sign"><img src="assets/website-sawasdeeka-slide-3.jpg" alt="Sawasdeeka carousel slide 3: Reception"><img src="assets/website-sawasdeeka-slide-4.jpg" alt="Sawasdeeka carousel slide 4: Business cards"><img src="assets/website-sawasdeeka-slide-5.jpg" alt="Sawasdeeka carousel slide 5: Massage oil and photos"><img src="assets/website-sawasdeeka-slide-6.jpg" alt="Sawasdeeka carousel slide 6: Treatment menu"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <p style="font-size:13.5px; line-height:1.5; color:#5F7787; margin:10px 0 0;">Instagram carousel, 6 slides</p>
+          <div style="display:flex; gap:8px; margin-top:10px;"><button class="ws-arrow" type="button" data-car="-1" aria-label="Previous slide">←</button><button class="ws-arrow" type="button" data-car="1" aria-label="Next slide">→</button></div>
+        </div>
+      </div>
+    </div>
     <a href="https://paneeyoung.github.io/Massage-green/" target="_blank" rel="noopener" style="display:inline-block; margin-top:26px; background:#345B7D; color:#F5F0E6; font-size:13.5px; font-weight:600; padding:12px 22px; border-radius:999px; text-decoration:none;" style-hover="color:#F5F0E6;">Visit website ↗</a>
   </section>
   <section id="skincare" style="margin-bottom:96px; scroll-margin-top:32px;">
